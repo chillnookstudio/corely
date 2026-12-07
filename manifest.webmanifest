@@ -1,0 +1,18 @@
+{
+  "name": "corely",
+  "short_name": "corely",
+  "description": "Free, private core workouts: build your own, follow a weekly plan, train with a calm timer.",
+  "id": "/corely/",
+  "start_url": "/corely/",
+  "scope": "/corely/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf5f1",
+  "theme_color": "#fbf5f1",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

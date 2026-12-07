@@ -1,0 +1,266 @@
+/* =========================================================
+   theme.css — corely's look: colors, fonts, base components
+   ---------------------------------------------------------
+   Change the palette here and the whole app follows.
+   Contrast notes (checked against WCAG AA, 4.5:1 for text):
+   - --ink on --bg ............ about 12:1
+   - --ink-soft on --bg ....... about 6:1
+   - white on --accent ........ about 6:1  (buttons)
+   - --accent on --bg ......... about 5.8:1 (links)
+   Pastels (--blush, --peach, --lav...) are only used for
+   backgrounds and decoration, never for text.
+   ========================================================= */
+
+/* ---------- Fonts (self-hosted so they work offline) ---------- */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-latin.woff2") format("woff2");
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../fonts/cormorant-italic-latin.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- Palette & sizes ---------- */
+:root {
+  /* backgrounds */
+  --bg: #fbf5f1;          /* milky cream */
+  --bg-2: #f6ece7;        /* slightly deeper cream for sections */
+  --card: #fffbf8;        /* warm off-white cards */
+  --line: #efe0da;        /* soft borders */
+
+  /* pastels (decoration only) */
+  --blush: #f8dfe0;
+  --peach: #fbe3d3;
+  --rose: #f2c9cf;
+  --lav: #ebe1f2;         /* warm lavender */
+  --butter: #f9eed4;
+
+  /* text */
+  --ink: #3e2a33;         /* deep plum-brown */
+  --ink-soft: #6f5560;
+
+  /* accent (buttons, links, timer ring) */
+  --accent: #9b4865;      /* deep rose / mauve */
+  --accent-press: #833a54;
+  --accent-soft: #e7a9b8; /* highlighted muscles, ring track */
+
+  /* illustration colors (used by js/illustrations.js via CSS classes) */
+  --fig-body: #c9768b;
+  --fig-far: #ecbfc8;
+  --fig-top: #9b4865;
+
+  /* shape */
+  --r-sm: 12px;
+  --r: 20px;
+  --r-lg: 28px;
+  --shadow: 0 6px 22px rgba(155, 72, 101, 0.08), 0 1px 3px rgba(62, 42, 51, 0.05);
+  --shadow-lift: 0 12px 32px rgba(155, 72, 101, 0.14);
+
+  /* type */
+  --font-body: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+
+  /* tap target size (big enough mid-workout) */
+  --tap: 48px;
+
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 12% -5%, var(--blush) 0, transparent 38%),
+    radial-gradient(circle at 105% 18%, var(--lav) 0, transparent 32%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-press); }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.4em;
+}
+h1 { font-size: clamp(2.2rem, 8vw, 3rem); }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.02rem; margin: 0 0 0.3em; font-weight: 800; }
+p { margin: 0 0 0.9em; }
+.serif-italic { font-family: var(--font-head); font-style: italic; font-weight: 500; }
+.muted { color: var(--ink-soft); }
+.small { font-size: 0.9rem; }
+
+/* Keyboard focus: always visible */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Screen-reader-only text */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap);
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(155, 72, 101, 0.22);
+  transition: transform 0.15s var(--ease), background 0.2s, box-shadow 0.2s;
+}
+.btn:hover { background: var(--accent-press); color: #fff; }
+.btn:active { transform: scale(0.96); }   /* subtle press */
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+.btn.soft {           /* secondary button */
+  background: var(--card);
+  color: var(--accent);
+  border: 1.5px solid var(--line);
+  box-shadow: none;
+}
+.btn.soft:hover { background: var(--blush); color: var(--accent-press); }
+.btn.ghost { background: transparent; color: var(--accent); box-shadow: none; }
+.btn.ghost:hover { background: var(--blush); }
+.btn.block { display: flex; width: 100%; }
+.btn.big { min-height: 58px; font-size: 1.08rem; padding: 14px 28px; }
+
+/* Round icon button (steppers, reorder, close) */
+.icon-btn {
+  width: var(--tap); height: var(--tap);
+  display: inline-grid; place-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit; font-size: 1.2rem; font-weight: 800;
+  transition: transform 0.15s var(--ease), background 0.2s;
+  flex: none;
+}
+.icon-btn:hover { background: var(--blush); }
+.icon-btn:active { transform: scale(0.9); }
+.icon-btn[disabled] { opacity: 0.35; cursor: default; }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+a.card { display: block; color: inherit; text-decoration: none; transition: transform 0.2s var(--ease), box-shadow 0.2s; }
+a.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); color: inherit; }
+a.card:active { transform: scale(0.985); }
+
+/* ---------- Chips (filters, tags) ---------- */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font: inherit; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Small label tags (difficulty, category) */
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem; font-weight: 800;
+  letter-spacing: 0.02em;
+  background: var(--bg-2);
+  color: var(--ink);
+}
+.tag.easy { background: #e3f0e4; }
+.tag.medium { background: var(--butter); }
+.tag.hard { background: var(--rose); }
+.tag.cardio { background: var(--lav); }
+
+/* ---------- Form fields ---------- */
+.field { display: grid; gap: 6px; margin-bottom: 14px; }
+.field label { font-weight: 700; font-size: 0.95rem; }
+input[type="text"], input[type="url"], select {
+  min-height: var(--tap);
+  width: 100%;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+input[type="text"]:focus, input[type="url"]:focus, select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--blush); }
+
+/* Stepper: [-] 30s [+] */
+.stepper { display: inline-flex; align-items: center; gap: 10px; }
+.stepper output { min-width: 4ch; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* ---------- Toast (little confirmation message) ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 20px);
+  background: var(--ink); color: #fff;
+  padding: 12px 20px; border-radius: 999px;
+  font-weight: 700; font-size: 0.95rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s var(--ease);
+  z-index: 60; max-width: 90vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Gentle animations ---------- */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.03); } 100% { transform: none; } }
+.fade-in { animation: fadeUp 0.45s var(--ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

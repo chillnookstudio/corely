@@ -1,0 +1,16 @@
+Copyright (c) 2026 Olivia (Chill Nook Studio). All rights reserved.
+
+This repository and the website it publishes (https://chillnookstudio.github.io/corely/),
+including all writing, illustrations, artwork, icons, design, and code, are the
+original work of Olivia, under the name Chill Nook Studio.
+
+No permission is granted to copy, reproduce, modify, redistribute, republish,
+or create derivative works from any part of this repository or website,
+in whole or in part, without prior written permission from the author.
+
+Exceptions (third-party files that keep their own licenses):
+- fonts/nunito-latin.woff2: the Nunito typeface by Vernon Adams, Cyreal and
+  Jacques Le Bailly, SIL Open Font License 1.1.
+- fonts/cormorant-latin.woff2, fonts/cormorant-italic-latin.woff2: the
+  Cormorant Garamond typeface by Christian Thalmann, SIL Open Font License 1.1.
+- js/count.js: GoatCounter visit counter, ISC License.

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Security lock (CSP): only corely's own files can run. The one outside
+       address allowed is the anonymous studio visit counter. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://chillnookstudio.goatcounter.com; connect-src 'self' https://chillnookstudio.goatcounter.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>corely · core workouts, made gentle</title>
+  <meta name="description" content="corely is a free, private core workout app. Build your own workouts, follow a weekly plan, and train with a calm timer. No accounts, no ads, everything stays on your device.">
+  <link rel="canonical" href="https://chillnookstudio.github.io/corely/">
+  <meta property="og:title" content="corely">
+  <meta property="og:description" content="Free, private core workouts: build your own, follow a weekly plan, train with a calm timer.">
+  <meta property="og:url" content="https://chillnookstudio.github.io/corely/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://chillnookstudio.github.io/corely/icons/icon-512.png">
+
+  <!-- App install (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#fbf5f1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="corely">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/play.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="wordmark" href="#/" aria-label="corely home">
+      <svg viewBox="0 0 32 32" aria-hidden="true" class="mark"><circle cx="16" cy="16" r="15" class="mark-bg"/><circle cx="16" cy="16" r="8.5" class="mark-ring"/><circle cx="16" cy="16" r="3" class="mark-dot"/></svg>
+      <span>corely</span>
+    </a>
+    <nav class="toplinks" aria-label="More">
+      <a href="#/learn">Learn</a>
+      <a href="#/videos">Videos</a>
+      <a href="#/about">About</a>
+    </nav>
+  </header>
+
+  <!-- Each page is drawn in here by js/pages/*.js -->
+  <main id="view" tabindex="-1"></main>
+
+  <!-- Bottom tab bar (thumb-friendly on phones) -->
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-tab="home"><span class="ti" data-icon="home"></span><span>Home</span></a>
+    <a href="#/moves" data-tab="moves"><span class="ti" data-icon="moves"></span><span>Moves</span></a>
+    <a href="#/build" data-tab="build" class="tab-build"><span class="ti" data-icon="plus"></span><span>Build</span></a>
+    <a href="#/workouts" data-tab="workouts"><span class="ti" data-icon="list"></span><span>Workouts</span></a>
+    <a href="#/plan" data-tab="plan"><span class="ti" data-icon="calendar"></span><span>Plan</span></a>
+  </nav>
+
+  <!-- Full-screen play mode (filled in by js/play.js) -->
+  <div id="play" class="play" hidden></div>
+
+  <!-- Small confirmation pop-up -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data first, then helpers, then pages, then the app itself -->
+  <script src="js/data/moves.js"></script>
+  <script src="js/data/workouts.js"></script>
+  <script src="js/data/notes.js"></script>
+  <script src="js/data/learn.js"></script>
+  <script src="js/data/favorites.js"></script>
+  <script src="js/illustrations.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/install.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/moves.js"></script>
+  <script src="js/pages/builder.js"></script>
+  <script src="js/pages/workouts.js"></script>
+  <script src="js/pages/plan.js"></script>
+  <script src="js/pages/learn.js"></script>
+  <script src="js/pages/videos.js"></script>
+  <script src="js/pages/about.js"></script>
+  <script src="js/play.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Anonymous visit counter (no cookies, no personal data). See #/privacy. -->
+  <script src="js/count-setup.js"></script>
+  <script data-goatcounter="https://chillnookstudio.goatcounter.com/count" async src="js/count.js"></script>
+</body>
+</html>
