@@ -15,6 +15,7 @@ window.CORELY = window.CORELY || {};
 
   const installed = () =>
     window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const isAndroid = () => /android/i.test(navigator.userAgent);
   const isIOS = () =>
     /iphone|ipad|ipod/i.test(navigator.userAgent) ||
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPadOS says "Mac"
@@ -37,7 +38,11 @@ window.CORELY = window.CORELY || {};
       ? `<button class="btn" type="button" data-action="install">${CORELY.u.icon("download")} Install corely</button>`
       : isIOS()
         ? `<p class="small muted">On iPhone or iPad: tap <strong>Share</strong> <span aria-hidden="true">(the square with an arrow)</span>, then <strong>Add to Home Screen</strong>.</p>`
-        : `<p class="small muted">In Chrome or Edge, use the install icon in the address bar, or the menu → <strong>Install corely</strong>. <a href="#/about">More ways</a></p>`;
+        : isAndroid()
+          // Chrome only offers its own install pop-up after you've used the page a little,
+          // so until then, explain the menu route. "Create shortcut" just opens a browser tab.
+          ? `<p class="small muted">In Chrome: tap <strong>⋮</strong> (top right) → <strong>Add to home screen</strong> → <strong>Install</strong>. Choose <strong>Install</strong>, not “Create shortcut”, so corely opens as its own app.</p>`
+          : `<p class="small muted">In Chrome or Edge, use the install icon in the address bar, or the menu → <strong>Install corely</strong>. <a href="#/about">More ways</a></p>`;
     return `<div class="install-card${compact ? " compact" : ""}">
       <div><h4>Keep corely on your home screen</h4>
       <p class="small muted">Opens like an app, full screen, and works without Wi-Fi.</p></div>

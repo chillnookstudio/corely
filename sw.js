@@ -17,7 +17,7 @@
    ========================================================= */
 
 const PREFIX = "corely-";
-const VERSION = PREFIX + "v1";
+const VERSION = PREFIX + "v2";
 
 // Every file corely needs, relative to this file
 const FILES = [

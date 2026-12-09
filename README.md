@@ -46,7 +46,8 @@ _Add your own screenshots to the `screenshots/` folder with these names, and the
 corely is a PWA (progressive web app): it installs from the browser, with no app store needed.
 
 - **iPhone / iPad (Safari):** open the site → tap **Share** (square with arrow) → **Add to Home Screen**.
-- **Android (Chrome):** open the site → tap the **Install corely** button in the app, or ⋮ menu → **Install app**.
+- **Android (Chrome):** open the site → tap ⋮ (top right) → **Add to home screen** → **Install**. Pick **Install**, not "Create shortcut" (a shortcut just opens a browser tab). After you've used the app for a little while, an **Install corely** button also appears on the home page.
+- **Still not offered?** Make sure you're in the Chrome app itself, not a browser inside Instagram, Discord or similar, and not in an Incognito tab.
 - **Computer (Chrome or Edge):** click the install icon at the right of the address bar, or the **Install corely** button on the home page.
 
 Once installed, it opens full screen without the browser bar and works without Wi-Fi.
@@ -137,3 +138,4 @@ corely is its own app, and it belongs to **[Chill Nook Studio](https://chillnook
 ## 10. Update history
 
 - **v1 (2026-12-06):** first release: move library (25 moves), workout builder, 6 starters, play mode, weekly plan, Learn page (7 tips, 10 sources), favorite videos, PWA install and offline mode.
+- **v2 (2026-12-08):** clearer Android install steps (⋮ → Add to home screen → Install, not "Create shortcut"). Before, Android showed computer instructions until Chrome's own install pop-up was ready. sw `corely-v2`.

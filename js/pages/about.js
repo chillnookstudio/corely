@@ -49,7 +49,7 @@ CORELY.pages = CORELY.pages || {};
         <div data-install="compact">${CORELY.install.card(true)}</div>
         <ul class="tips">
           <li><strong>iPhone / iPad (Safari):</strong> tap Share → <em>Add to Home Screen</em>.</li>
-          <li><strong>Android (Chrome):</strong> tap ⋮ → <em>Install app</em> (or <em>Add to Home screen</em>).</li>
+          <li><strong>Android (Chrome):</strong> tap ⋮ → <em>Add to home screen</em> → <em>Install</em> (not “Create shortcut”). On some phones the menu says <em>Install app</em> instead.</li>
           <li><strong>Computer (Chrome or Edge):</strong> click the install icon at the right of the address bar.</li>
         </ul>
       </section>
